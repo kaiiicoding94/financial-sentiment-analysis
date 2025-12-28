@@ -1,62 +1,99 @@
-# Financial Sentiment Analysis
+# Real-time Financial Sentiment Analysis Dashboard
 
-## Project Overview
-This project focuses on performing sentiment analysis on financial news articles and market reports using advanced Natural Language Processing (NLP) techniques. By building and fine-tuning a custom model, we aim to classify financial texts as positive, negative, or neutral to provide actionable market insights.
+An interactive web application that performs real-time sentiment analysis on financial news headlines using Machine Learning.
 
-## Objectives
-- Analyze financial texts for sentiment classification.
-- Build and fine-tune a model to detect market sentiment with high accuracy.
-- Deliver meaningful insights to interpret market trends and investor behavior.
+## 🚀 Features
 
-## Setup and Installation
-To start working on this project, follow the steps below:
+- **Real-time News Fetching**: Integrates with Yahoo Finance API to get the latest stock news.
+- **Sentiment Classification**: Uses FinBERT (Transformer) or Logistic Regression to classify news as **Positive**, **Negative**, or **Neutral**.
+- **Model Selection**: Choose between FinBERT (more accurate) or Legacy model (faster) in the sidebar.
+- **Interactive Dashboard**: Visualizes sentiment distribution using Plotly charts.
+- **Manual Analysis**: Allows users to input custom text for sentiment prediction.
 
-1. Clone this repository:
-    ```bash
-    git clone https://github.com/yourusername/financial-sentiment-analysis.git
-    ```
-2. Navigate to the project directory:
-    ```bash
-    cd financial-sentiment-analysis
-    ```
-3. Create and activate a virtual environment:
-    ```bash
-    python -m venv env
-    source env/bin/activate  # On Windows use `env\Scripts\activate`
-    ```
-4. Install the required dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
+## 📂 Project Structure
 
-## Data Preprocessing and Preparation
-The data is preprocessed to ensure it is clean and ready for model training:
-- Text cleaning and normalization steps are performed to remove noise.
-- Data is split into training, validation, and test sets to ensure robust model evaluation.
+```
+financial-sentiment-analysis/
+├── Data/                   # Dataset (Financial Phrasebank)
+├── models/                 # Saved trained models (.pkl)
+├── src/                    # Source code
+│   ├── app.py              # Streamlit Web Application
+│   ├── finbert.py          # FinBERT model wrapper
+│   ├── train_model.py      # Model training script
+│   └── utils.py            # Helper functions (Preprocessing)
+├── requirements.txt        # Python dependencies
+├── DEVELOPMENT_LOG.md      # Project development history
+├── PRESENTATION.md         # Final Presentation Outline
+├── VIDEO_SCRIPT.md         # Script for the demo video
+└── README.md               # Project documentation
+```
 
-## Model Architecture and Training
-The model is built using an advanced Transformer-based architecture, optimized and fine-tuned for financial sentiment classification tasks.
+## 🛠️ Installation
 
-## Evaluation Metrics
-Performance is measured using:
-- Accuracy
-- Precision
-- Recall
-- F1-Score
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd financial-sentiment-analysis
+   ```
 
-# Project Update
+2. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   
+   > **Note**: First run will download FinBERT model (~420MB).
 
-This project has shown significant improvements in text classification accuracy. Recent iterations achieved an accuracy exceeding 70%, with particularly strong performance in predicting **neutral** class instances. However, there is still room for enhancement in **positive** and **negative** class predictions. Various balancing techniques, regularization methods, and architectural optimizations have been applied throughout the process. The model continues to evolve, aiming for even better performance.
+3. **Train the legacy model** (Optional):
+   ```bash
+   python src/train_model.py
+   ```
+   *This will generate `sentiment_model.pkl` and `tfidf_vectorizer.pkl` in the `models/` directory.*
 
-The current state of the project is promising, and further improvements will be explored in the future. Contributions and suggestions are always welcome.
+## ▶️ Usage
 
-## Future Improvements
-- Additional data sources can be integrated to improve model generalizability.
-- Different model architectures and optimization techniques can be explored for higher accuracy.
+Run the Streamlit application:
 
----
-## Future Work & Improvements
-- Expand the dataset with additional financial texts to enhance model generalizability.
-- Experiment with different Transformer-based models for potential performance improvements.
-- Explore multi-class sentiment classification and more granular sentiment categories.
+```bash
+streamlit run src/app.py
+```
 
+Open your browser and navigate to the URL shown (usually `http://localhost:8501`).
+
+## 🧪 Testing & Demo Scenarios
+
+Follow these steps to verify the system features:
+
+### 1. US Stock Analysis (Basic)
+- **Input**: Enter `NVDA` or `TSLA` in the sidebar.
+- **Check**: Verify that the Stock Price Chart loads and the Sentiment Gauge updates based on the latest news.
+
+### 2. Taiwan Stock & Translation (Innovation)
+- **Input**: Enter `2330.TW` (TSMC).
+- **Check**: 
+    - Ensure real-time price history is displayed.
+    - Check the News section. You should see Chinese headlines automatically translated (look for the **"Translated:"** note).
+
+### 3. Manual Sentiment Test
+- **Action**: Scroll to the bottom "Manual Analysis" section.
+- **Input**: Type a Chinese sentence like `營收創新高，前景看好` (Revenue hits new high, outlook positive).
+- **Check**: The system should translate it to English and classify it as **POSITIVE** (Green).
+
+## 📊 Model Details
+
+### FinBERT (Default)
+- **Model**: ProsusAI/finbert from Hugging Face
+- **Architecture**: BERT fine-tuned on financial text
+- **Performance**: ~87-92% Accuracy
+- **GPU**: Recommended for optimal speed (~0.1s per prediction)
+- **CPU**: Supported but slower (~2-5s per prediction)
+
+### Legacy Model (Fallback)
+- **Dataset**: Financial Phrasebank (Sentences_AllAgree.txt)
+- **Preprocessing**: Lowercase, Remove Punctuation, Stopwords Removal, Lemmatization.
+- **Feature Extraction**: TF-IDF (Top 5000 features).
+- **Algorithm**: Logistic Regression.
+- **Performance**: ~82% Accuracy.
+
+## 📝 License
+
+This project is for educational purposes.

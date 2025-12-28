@@ -1,0 +1,28 @@
+# Data & ML
+pandas>=2.3.2
+scikit-learn>=1.7.2
+nltk>=3.9.2
+
+# Web Framework
+streamlit>=1.50.0
+
+# Financial Data
+yfinance>=0.2.66
+
+# Visualization
+plotly>=6.5.0
+matplotlib>=3.10.6
+wordcloud>=1.9.4
+
+# Translation
+deep-translator>=1.11.4
+
+# News Parsing
+feedparser>=6.0.12
+newspaper3k>=0.2.8
+lxml>=6.0.2
+lxml_html_clean>=0.4.3
+
+# FinBERT (Transformer Model)
+transformers>=4.57.3
+torch>=2.9.1
